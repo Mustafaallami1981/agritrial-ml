@@ -1,0 +1,5 @@
+test,R2_observed,p_recomputed
+"T1 all 25: block test, C45 Ridge",0.9467554505936172,0.551
+"T1 all 25: block test, C45 SVR",0.8246262865417614,0.001
+"T2 Brazil: y test, A LR",0.291987911954922,0.049
+"T3 Kenya: y test, E56 SVR (post hoc)",0.26021556228835896,0.039
