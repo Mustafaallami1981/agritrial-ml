@@ -1,4 +1,4 @@
-# agritrial-ml 0.2.0
+# agritrial-ml 0.2.1
 
 Reproducible, leakage-aware machine-learning analysis of designed agricultural field trials.
 
