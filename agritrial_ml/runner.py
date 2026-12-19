@@ -73,6 +73,16 @@ def run(config_path, out_dir, n_perm_override=None, skip=()):
     if has_errors(findings):
         raise ValidationFailed(f"validation found errors; see {out/'validation_report.csv'}")
 
+    # optional: drop plots whose target is missing (opt-in; recorded with a reason)
+    miss = X[cfg.target.code].isna().to_numpy()
+    if cfg.design.get("drop_missing_target", False):
+        dropped = df.loc[miss, ["block"] + list(cfg.design["factors"])].astype(str).assign(
+            reason=f"target {cfg.target.code} missing; plot dropped before modelling (design.drop_missing_target)")
+        dropped.to_csv(out / "excluded_rows.csv", index=False)
+    if miss.any():
+        df = df.loc[~miss].reset_index(drop=True)
+        X = X.loc[~miss].reset_index(drop=True)
+
     ev = cfg.evaluation
     unit = cfg.design.get("unit", "treatment_mean")
     table = treatment_means(df, X, cfg) if unit == "treatment_mean" else pd.concat(

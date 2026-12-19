@@ -57,8 +57,14 @@ def check_missing(X, cfg):
     for c in X.columns:
         n = int(X[c].isna().sum())
         if n:
-            sev = ERROR if c == cfg.target.code else WARNING
-            out.append(Finding("V04_missing", sev, c, f"{n} missing value(s)", float(n)))
+            if c == cfg.target.code and not cfg.design.get("drop_missing_target", False):
+                sev = ERROR
+            else:
+                sev = WARNING
+            msg = f"{n} missing value(s)"
+            if c == cfg.target.code and sev == WARNING:
+                msg += "; these plots are dropped before modelling (design.drop_missing_target) and listed in excluded_rows.csv"
+            out.append(Finding("V04_missing", sev, c, msg, float(n)))
     return out
 
 
