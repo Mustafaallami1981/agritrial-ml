@@ -1,0 +1,51 @@
+{
+  "all": {
+    "units": 9,
+    "sets": {
+      "A": [
+        "treatment_Co-Ap_10",
+        "treatment_Control",
+        "treatment_PK-full",
+        "treatment_PK-half",
+        "treatment_RE-BC_10",
+        "treatment_RE-BC_5",
+        "treatment_RP_5",
+        "treatment_Zero Control"
+      ],
+      "E56": [
+        "S6",
+        "S8"
+      ],
+      "E70": [
+        "S6",
+        "S8",
+        "S10"
+      ],
+      "C56": [
+        "treatment_Co-Ap_10",
+        "treatment_Control",
+        "treatment_PK-full",
+        "treatment_PK-half",
+        "treatment_RE-BC_10",
+        "treatment_RE-BC_5",
+        "treatment_RP_5",
+        "treatment_Zero Control",
+        "S6",
+        "S8"
+      ],
+      "C70": [
+        "treatment_Co-Ap_10",
+        "treatment_Control",
+        "treatment_PK-full",
+        "treatment_PK-half",
+        "treatment_RE-BC_10",
+        "treatment_RE-BC_5",
+        "treatment_RP_5",
+        "treatment_Zero Control",
+        "S6",
+        "S8",
+        "S10"
+      ]
+    }
+  }
+}

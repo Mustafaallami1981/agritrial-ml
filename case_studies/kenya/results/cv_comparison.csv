@@ -1,0 +1,7 @@
+scope,model,design,n_rows,R2,R2_sd
+all,Ridge,"random 5-fold, plot rows",27,-1.7749617157961097,4.9369816864452245
+all,Ridge,"leave-one-treatment-out, plot rows",27,-0.23850496899622997,
+all,SVR,"random 5-fold, plot rows",27,-0.09951526380425968,0.058477624005395995
+all,SVR,"leave-one-treatment-out, plot rows",27,-0.13078650414220228,
+all,RF,"random 5-fold, plot rows",27,-0.7355538964026316,0.13483163425925807
+all,RF,"leave-one-treatment-out, plot rows",27,-0.8283253811581219,

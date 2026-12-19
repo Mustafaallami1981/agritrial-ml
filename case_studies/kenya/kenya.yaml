@@ -1,0 +1,53 @@
+# Configuration for the third case study (Siaya, western Kenya, maize, soil amendments; season 3, 2025).
+# Source: Meyer zu Drewer et al. (2026), Zenodo, https://doi.org/10.5281/zenodo.19929127 (CC BY 4.0).
+# kenya_season3_plot_table.csv was built with build_kenya_table.py (long -> wide; no value changed).
+# Assumptions (not stated in the archive readme): Striga counts "Week k" are weeks after sowing
+# (timing_dap_max = 7k), and the replicate index is used as the blocking factor.
+data:
+  file: kenya_season3_plot_table.csv
+  header_row: 0
+  first_row: 1
+  tokens: {}
+design:
+  block: replicate
+  factors: {treatment: treatment}          # 9 amendment treatments x 3 replicates
+  unit: treatment_mean
+variables:
+  - {code: Y,    column: grain_yield_t_ha,  name: grain yield season 3, unit: t/ha, role: target, min: 0}
+  - {code: S6,   column: striga_week6,  name: Striga count week 6,  unit: plants/plot, role: predictor, timing_dap_max: 42}
+  - {code: S8,   column: striga_week8,  name: Striga count week 8,  unit: plants/plot, role: predictor, timing_dap_max: 56}
+  - {code: S10,  column: striga_week10, name: Striga count week 10, unit: plants/plot, role: predictor, timing_dap_max: 70}
+  - {code: S2,   column: striga_week2,  name: Striga count week 2,  role: excluded, reason: "zero in all 27 plots (no information)"}
+  - {code: S4,   column: striga_week4,  name: Striga count week 4,  role: excluded, reason: "zero in all 27 plots (no information)"}
+  - {code: S12,  column: striga_week12, name: Striga count week 12, role: excluded, timing_dap_max: 84, reason: "after the latest prediction cut-off (week 10)"}
+  - {code: S14,  column: striga_week14, name: Striga count week 14, role: excluded, timing_dap_max: 98, reason: "after the latest prediction cut-off (week 10)"}
+  - {code: STV,  column: stover_yield_t_ha, name: stover yield season 3, role: excluded, reason: "recorded at harvest together with the target"}
+predictor_sets:
+  A:   {include_treatment: true,  include_traits: false, max_timing_dap: 0}
+  E56: {include_treatment: false, max_timing_dap: 56}
+  E70: {include_treatment: false, max_timing_dap: 70}
+  C56: {include_treatment: true,  max_timing_dap: 56}
+  C70: {include_treatment: true,  max_timing_dap: 70}
+scopes:
+  - {name: all}
+models:                                   # same settings as the other two case studies
+  LR:    {type: linear}
+  Ridge: {type: ridge, params: {alpha: 1.0}}
+  SVR:   {type: svr, params: {C: 10, epsilon: 0.1, gamma: scale}}
+  RF:    {type: random_forest, scale: false, params: {n_estimators: 200, max_features: sqrt, random_state: 42, n_jobs: 1}}
+evaluation:
+  seed: 2026
+  permutations:
+    n: {LR: 999, Ridge: 999, SVR: 999, RF: 199}
+    tests:
+      - {scope: all, set: A,   model: Ridge, kind: y}
+      - {scope: all, set: E56, model: Ridge, kind: y}
+      - {scope: all, set: C56, model: Ridge, kind: block}
+      - {scope: all, set: C70, model: Ridge, kind: block}
+      # added after the first run (post hoc, reported as such): the two models with positive LOTO R2 on E56
+      - {scope: all, set: E56, model: SVR,   kind: y}
+      - {scope: all, set: E56, model: RF,    kind: y}
+  cv_comparison: {set: E56, models: [Ridge, SVR, RF], n_splits: 5, n_repeats: 10}
+validation:
+  replicates: {identical_share: 0.5, arith_prog_share: 0.5, min_within_cv_pct: 0.5}
+  relations: {share: 0.8, rel_tol: 0.005}
