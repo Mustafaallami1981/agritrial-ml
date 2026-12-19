@@ -58,7 +58,7 @@ the synthetic fixtures. Holders of the file can check it against the SHA-256 in 
 
 ## Citation
 
-See `CITATION.cff`. Archived release on Zenodo: version 0.2.0, https://doi.org/10.5281/zenodo.25417651 (all versions: https://doi.org/10.5281/zenodo.25417650).
+See `CITATION.cff`. Archived release on Zenodo: version 0.2.1, https://doi.org/10.5281/zenodo.25418890 (version 0.2.0: https://doi.org/10.5281/zenodo.25417651; all versions: https://doi.org/10.5281/zenodo.25417650).
 
 ## License
 
