@@ -9,8 +9,7 @@
       "orcid": "0009-0003-9490-2813"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "keywords": ["reproducible research software", "data leakage", "grouped cross-validation", "field trials", "machine learning"],
   "version": "0.2.0"
 }
- 
