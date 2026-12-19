@@ -40,21 +40,35 @@ def load_and_validate(cfg: Config):
     return df, prov, X, findings, prof
 
 
-def anova_means(means: pd.DataFrame, cfg: Config, codes):
+def anova_means(means: pd.DataFrame, cfg: Config, codes, plots: pd.DataFrame | None = None):
+    """Two or more factors: additive ANOVA on treatment means (highest interaction as error).
+    One factor: the means model is saturated, so a randomized-complete-block ANOVA
+    (y ~ treatment + block) is fitted on the plot rows instead; `plots` must then be given."""
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
     factors = list(cfg.design["factors"])
     safe = {f: f"fac{i}" for i, f in enumerate(factors)}   # factor names may clash with formula functions (e.g. 'C')
+    block = "block" if cfg.design.get("block") is not None else None   # io renames the block column to "block"
+    one_factor = len(factors) == 1
+    if one_factor and (plots is None or not block):
+        raise ValueError("ANOVA for a single-factor design needs plot rows and a block column")
     rows = []
     for c in codes:
-        d = means[factors + [c]].rename(columns={c: "y", **safe})
-        m = smf.ols("y ~ " + " + ".join(f"C({safe[f]})" for f in factors), data=d).fit()
+        if one_factor:
+            d = plots[factors + [block, c]].rename(columns={c: "y", block: "blk", **safe}).dropna(subset=["y"])
+            formula = f"y ~ C({safe[factors[0]]}) + C(blk)"
+        else:
+            d = means[factors + [c]].rename(columns={c: "y", **safe})
+            formula = "y ~ " + " + ".join(f"C({safe[f]})" for f in factors)
+        m = smf.ols(formula, data=d).fit()
         a = sm.stats.anova_lm(m, typ=2)
         tot = a["sum_sq"].sum()
         r = {"variable": c}
         for f in factors:
             k = f"C({safe[f]})"
             r.update({f"F_{f}": a.loc[k, "F"], f"p_{f}": a.loc[k, "PR(>F)"], f"ss_share_{f}": a.loc[k, "sum_sq"] / tot})
+        if one_factor:
+            r["ss_share_block"] = a.loc["C(blk)", "sum_sq"] / tot
         r["ss_share_residual"] = a.loc["Residual", "sum_sq"] / tot
         rows.append(r)
     return pd.DataFrame(rows)
@@ -96,7 +110,9 @@ def run(config_path, out_dir, n_perm_override=None, skip=()):
 
     if "anova" not in skip:
         pred_codes = [v.code for v in cfg.variables if v.role == "predictor"]
-        anova_means(treatment_means(df, X, cfg), cfg, [cfg.target.code] + pred_codes).to_csv(out / "anova_treatment_means.csv", index=False)
+        anova_means(treatment_means(df, X, cfg), cfg, [cfg.target.code] + pred_codes,
+                    plots=pd.concat([df[list(cfg.design["factors"]) + ["block"]].astype(str), X], axis=1)
+                    if cfg.design.get("block") is not None else None).to_csv(out / "anova_treatment_means.csv", index=False)
 
     perf, preds, perms, comp, curve, freq, design_summary = [], [], [], [], [], [], {}
     for scope in cfg.scopes:

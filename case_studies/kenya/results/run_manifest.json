@@ -1,0 +1,267 @@
+{
+  "config_file": "/home/user/agritrial-ml/case_studies/kenya/kenya.yaml",
+  "config_sha256": "6a8c299d6b16e08f42a8ea37ef7c74fa5b5214cfe9f1176f8c02ee929af2f87c",
+  "config": {
+    "data": {
+      "file": "kenya_season3_plot_table.csv",
+      "header_row": 0,
+      "first_row": 1,
+      "tokens": {}
+    },
+    "design": {
+      "block": "replicate",
+      "factors": {
+        "treatment": "treatment"
+      },
+      "unit": "treatment_mean"
+    },
+    "variables": [
+      {
+        "code": "Y",
+        "column": "grain_yield_t_ha",
+        "name": "grain yield season 3",
+        "unit": "t/ha",
+        "role": "target",
+        "min": 0
+      },
+      {
+        "code": "S6",
+        "column": "striga_week6",
+        "name": "Striga count week 6",
+        "unit": "plants/plot",
+        "role": "predictor",
+        "timing_dap_max": 42
+      },
+      {
+        "code": "S8",
+        "column": "striga_week8",
+        "name": "Striga count week 8",
+        "unit": "plants/plot",
+        "role": "predictor",
+        "timing_dap_max": 56
+      },
+      {
+        "code": "S10",
+        "column": "striga_week10",
+        "name": "Striga count week 10",
+        "unit": "plants/plot",
+        "role": "predictor",
+        "timing_dap_max": 70
+      },
+      {
+        "code": "S2",
+        "column": "striga_week2",
+        "name": "Striga count week 2",
+        "role": "excluded",
+        "reason": "zero in all 27 plots (no information)"
+      },
+      {
+        "code": "S4",
+        "column": "striga_week4",
+        "name": "Striga count week 4",
+        "role": "excluded",
+        "reason": "zero in all 27 plots (no information)"
+      },
+      {
+        "code": "S12",
+        "column": "striga_week12",
+        "name": "Striga count week 12",
+        "role": "excluded",
+        "timing_dap_max": 84,
+        "reason": "after the latest prediction cut-off (week 10)"
+      },
+      {
+        "code": "S14",
+        "column": "striga_week14",
+        "name": "Striga count week 14",
+        "role": "excluded",
+        "timing_dap_max": 98,
+        "reason": "after the latest prediction cut-off (week 10)"
+      },
+      {
+        "code": "STV",
+        "column": "stover_yield_t_ha",
+        "name": "stover yield season 3",
+        "role": "excluded",
+        "reason": "recorded at harvest together with the target"
+      }
+    ],
+    "predictor_sets": {
+      "A": {
+        "include_treatment": true,
+        "include_traits": false,
+        "max_timing_dap": 0
+      },
+      "E56": {
+        "include_treatment": false,
+        "max_timing_dap": 56
+      },
+      "E70": {
+        "include_treatment": false,
+        "max_timing_dap": 70
+      },
+      "C56": {
+        "include_treatment": true,
+        "max_timing_dap": 56
+      },
+      "C70": {
+        "include_treatment": true,
+        "max_timing_dap": 70
+      }
+    },
+    "scopes": [
+      {
+        "name": "all"
+      }
+    ],
+    "models": {
+      "LR": {
+        "type": "linear"
+      },
+      "Ridge": {
+        "type": "ridge",
+        "params": {
+          "alpha": 1.0
+        }
+      },
+      "SVR": {
+        "type": "svr",
+        "params": {
+          "C": 10,
+          "epsilon": 0.1,
+          "gamma": "scale"
+        }
+      },
+      "RF": {
+        "type": "random_forest",
+        "scale": false,
+        "params": {
+          "n_estimators": 200,
+          "max_features": "sqrt",
+          "random_state": 42,
+          "n_jobs": 1
+        }
+      }
+    },
+    "evaluation": {
+      "seed": 2026,
+      "permutations": {
+        "n": {
+          "LR": 999,
+          "Ridge": 999,
+          "SVR": 999,
+          "RF": 199
+        },
+        "tests": [
+          {
+            "scope": "all",
+            "set": "A",
+            "model": "Ridge",
+            "kind": "y"
+          },
+          {
+            "scope": "all",
+            "set": "E56",
+            "model": "Ridge",
+            "kind": "y"
+          },
+          {
+            "scope": "all",
+            "set": "C56",
+            "model": "Ridge",
+            "kind": "block"
+          },
+          {
+            "scope": "all",
+            "set": "C70",
+            "model": "Ridge",
+            "kind": "block"
+          },
+          {
+            "scope": "all",
+            "set": "E56",
+            "model": "SVR",
+            "kind": "y"
+          },
+          {
+            "scope": "all",
+            "set": "E56",
+            "model": "RF",
+            "kind": "y"
+          }
+        ]
+      },
+      "cv_comparison": {
+        "set": "E56",
+        "models": [
+          "Ridge",
+          "SVR",
+          "RF"
+        ],
+        "n_splits": 5,
+        "n_repeats": 10
+      }
+    },
+    "validation": {
+      "replicates": {
+        "identical_share": 0.5,
+        "arith_prog_share": 0.5,
+        "min_within_cv_pct": 0.5
+      },
+      "relations": {
+        "share": 0.8,
+        "rel_tol": 0.005
+      }
+    }
+  },
+  "data": {
+    "file": "/home/user/agritrial-ml/case_studies/kenya/kenya_season3_plot_table.csv",
+    "sha256": "c7f29fc0c98703a7b7ab568a46ef654c3235abf9b2abb4d1d1167db0933bee08",
+    "sheet": null,
+    "rows_read": 27,
+    "first_row": 1,
+    "last_row": null,
+    "missing_columns": []
+  },
+  "software": {
+    "agritrial_ml": "0.2.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "seed": 2026,
+  "permutations_used": {
+    "LR": 999,
+    "Ridge": 999,
+    "SVR": 999,
+    "RF": 199
+  },
+  "skipped": [],
+  "validation_counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 2
+  },
+  "runtime_seconds": 312.16,
+  "outputs_sha256": {
+    "analysis_table.csv": "754f54e53a78b4fb74abd94ce0c10cc413cffa1a52fce3160840909aaa27cb2b",
+    "anova_treatment_means.csv": "3e83caecd6ccb12cf5727f2d233c765a1238347988c29b8b88cc7e671f8cf1a1",
+    "cv_comparison.csv": "caa2fff7bf536d195677f141ae50abca5947692b0775e4751d3b9cce12fc99ce",
+    "exclusions.csv": "c516c4c580615a797866cface1ca40f8f09c53a403b1aa44ae16c96ffce8e0a4",
+    "performance.csv": "9d33c70c752292a14e57246fa77e36b7736bde60d57e53f9fdbf1fd0ed3ce28e",
+    "permutation_tests.csv": "646a5d00961816b214643bd6deeab82010d0a28bce16b5d1fb942a03de4dcec4",
+    "predictions.csv": "e62263b1492de98b24598fd9d845f0983d31700d1674c807c7304a60717f638e",
+    "replicate_profile.csv": "d8790c0e5ce2c5bab31d84f2b832a85a15d05c7888ef5b67873f76e973448797",
+    "selection_frequency.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "subset_curve.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "validation_report.csv": "45a9cc9bd4a39bb7c2385cd55ee4e444cd89315cae97fb6e1532064b94a19e73",
+    "design_summary.json": "811089a7f176b44d734ece5606019135aa3ada34078b74e6313cc726a26ce6c5"
+  }
+}

@@ -1,0 +1,4 @@
+check,severity,variable,message,value
+V08_replicates,warning,S6,identical replicates in 56% of treatments,
+V08_replicates,info,S2,identical replicates in 100% of treatments,
+V08_replicates,info,S4,identical replicates in 100% of treatments,

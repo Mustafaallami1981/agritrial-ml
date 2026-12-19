@@ -25,7 +25,7 @@ python -m pytest -q                                                     # test s
 | `replicate_profile.csv` | per variable: share of identical replicates, of exact arithmetic progressions, within-treatment CV |
 | `exclusions.csv` | variables excluded from all sets or from particular sets, with the reason |
 | `analysis_table.csv` | the table actually modelled (treatment means or plots) |
-| `anova_treatment_means.csv` | two-way ANOVA on treatment means (interaction as error) |
+| `anova_treatment_means.csv` | ANOVA: additive model on treatment means (highest interaction as error) for factorial designs; randomized-complete-block ANOVA on plot rows for single-factor designs |
 | `performance.csv`, `predictions.csv` | grouped (leave-one-treatment-out) R², RMSE, MAE and out-of-fold predictions |
 | `permutation_tests.csv` | y-permutation and block-permutation tests |
 | `cv_comparison.csv` | random row-level vs treatment-grouped validation |
@@ -43,6 +43,7 @@ data/           empty in this repository; see data/README.md (case-study workboo
 tests/          unit, leakage-safety, reproducibility and regression tests; fixtures/ = SYNTHETIC test files
 evaluation/     scripts and outputs that evaluate the software itself
 case_studies/   arataca/: second case study on public data (Machado et al., 2026; CC BY 4.0), with outputs
+                kenya/: third case study on public data (Meyer zu Drewer et al., 2026; CC BY 4.0), with outputs
 docs/           requirements, architecture, inventory of the code before this project
 ```
 

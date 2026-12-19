@@ -1,0 +1,11 @@
+variable,name,decision,reason
+S6,Striga count week 6,not in set A,timing_dap_max=42 > cut-off 0 DAP
+S8,Striga count week 8,not in set A,timing_dap_max=56 > cut-off 0 DAP
+S10,Striga count week 10,not in set A,timing_dap_max=70 > cut-off 0 DAP
+S10,Striga count week 10,not in set E56,timing_dap_max=70 > cut-off 56 DAP
+S10,Striga count week 10,not in set C56,timing_dap_max=70 > cut-off 56 DAP
+S2,Striga count week 2,excluded from all predictor sets,zero in all 27 plots (no information)
+S4,Striga count week 4,excluded from all predictor sets,zero in all 27 plots (no information)
+S12,Striga count week 12,excluded from all predictor sets,after the latest prediction cut-off (week 10)
+S14,Striga count week 14,excluded from all predictor sets,after the latest prediction cut-off (week 10)
+STV,stover yield season 3,excluded from all predictor sets,recorded at harvest together with the target
