@@ -1,0 +1,5 @@
+block,PreN,TopN,reason
+1,0,0,target Y missing; plot dropped before modelling (design.drop_missing_target)
+1,0,100,target Y missing; plot dropped before modelling (design.drop_missing_target)
+1,0,300,target Y missing; plot dropped before modelling (design.drop_missing_target)
+3,140,0,target Y missing; plot dropped before modelling (design.drop_missing_target)

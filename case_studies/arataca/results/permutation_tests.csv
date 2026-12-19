@@ -1,0 +1,5 @@
+scope,test,set,model,R2_observed,n_permutations,p_value
+all,y,A,LR,0.291987911954922,999,0.049
+all,y,E55,Ridge,0.05987228550185797,999,0.074
+all,block,C55,Ridge,0.42856673182898886,999,0.088
+all,block,C87,Ridge,-0.18262098627767998,999,0.318

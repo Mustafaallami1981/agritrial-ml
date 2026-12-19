@@ -1,0 +1,345 @@
+{
+  "config_file": "/home/user/agritrial-ml/case_studies/arataca/arataca.yaml",
+  "config_sha256": "605981a12ad6e9967127aa4041daebc8db713d507f58a1541c632f95edcb269d",
+  "config": {
+    "data": {
+      "file": "arataca_plot_table.csv",
+      "header_row": 0,
+      "first_row": 1,
+      "tokens": {}
+    },
+    "design": {
+      "block": "Bloco",
+      "factors": {
+        "PreN": "PreN",
+        "TopN": "TopN"
+      },
+      "unit": "treatment_mean",
+      "drop_missing_target": true
+    },
+    "variables": [
+      {
+        "code": "Y",
+        "column": "yield_kg_ha",
+        "name": "grain yield",
+        "unit": "kg/ha",
+        "role": "target",
+        "min": 0
+      },
+      {
+        "code": "MS55",
+        "column": "MS_Mg_ha_55DAS",
+        "name": "shoot dry matter 55 DAS",
+        "unit": "Mg/ha",
+        "role": "predictor",
+        "timing_dap_max": 55
+      },
+      {
+        "code": "N55",
+        "column": "N_g_kg_55DAS",
+        "name": "shoot N 55 DAS",
+        "unit": "g/kg",
+        "role": "predictor",
+        "timing_dap_max": 55
+      },
+      {
+        "code": "MS87",
+        "column": "MS_Mg_ha_87DAS",
+        "name": "shoot dry matter 87 DAS",
+        "unit": "Mg/ha",
+        "role": "predictor",
+        "timing_dap_max": 87
+      },
+      {
+        "code": "N87",
+        "column": "N_g_kg_87DAS",
+        "name": "shoot N 87 DAS",
+        "unit": "g/kg",
+        "role": "predictor",
+        "timing_dap_max": 87
+      },
+      {
+        "code": "MS118",
+        "column": "MS_Mg_ha_118DAS",
+        "name": "shoot dry matter 118 DAS",
+        "unit": "Mg/ha",
+        "role": "excluded",
+        "timing_dap_max": 118,
+        "reason": "measured after the latest prediction cut-off (87 DAS)"
+      },
+      {
+        "code": "N118",
+        "column": "N_g_kg_118DAS",
+        "name": "shoot N 118 DAS",
+        "unit": "g/kg",
+        "role": "excluded",
+        "timing_dap_max": 118,
+        "reason": "measured after the latest prediction cut-off (87 DAS)"
+      },
+      {
+        "code": "NNI55",
+        "column": "NNI_55DAS",
+        "name": "N nutrition index 55 DAS",
+        "role": "excluded",
+        "reason": "derived: N / Ncrit(MS); duplicates MS55 and N55"
+      },
+      {
+        "code": "NNI87",
+        "column": "NNI_87DAS",
+        "name": "N nutrition index 87 DAS",
+        "role": "excluded",
+        "reason": "derived: N / Ncrit(MS); duplicates MS87 and N87"
+      },
+      {
+        "code": "NNI118",
+        "column": "NNI_118DAS",
+        "name": "N nutrition index 118 DAS",
+        "role": "excluded",
+        "reason": "derived, and measured after the cut-off"
+      },
+      {
+        "code": "AP",
+        "column": "AP",
+        "name": "plant height",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      },
+      {
+        "code": "AIE",
+        "column": "AIE",
+        "name": "ear insertion height",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      },
+      {
+        "code": "PLM",
+        "column": "PLM",
+        "name": "plants per metre",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      },
+      {
+        "code": "POP",
+        "column": "POP",
+        "name": "plant population",
+        "role": "excluded",
+        "reason": "recorded at harvest; derived from PLM"
+      },
+      {
+        "code": "DC",
+        "column": "DC",
+        "name": "stem diameter",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      },
+      {
+        "code": "PMG",
+        "column": "PMG",
+        "name": "thousand-kernel weight",
+        "role": "excluded",
+        "reason": "yield component (part of the target)"
+      },
+      {
+        "code": "NGF",
+        "column": "NGF",
+        "name": "kernels per row",
+        "role": "excluded",
+        "reason": "yield component"
+      },
+      {
+        "code": "NFE",
+        "column": "NFE",
+        "name": "kernel rows per ear",
+        "role": "excluded",
+        "reason": "yield component"
+      },
+      {
+        "code": "NGE",
+        "column": "NGE",
+        "name": "kernels per ear",
+        "role": "excluded",
+        "reason": "yield component; = NGF x NFE"
+      },
+      {
+        "code": "DE",
+        "column": "DE",
+        "name": "ear diameter",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      },
+      {
+        "code": "CE",
+        "column": "CE",
+        "name": "ear length",
+        "role": "excluded",
+        "reason": "recorded at harvest"
+      }
+    ],
+    "predictor_sets": {
+      "A": {
+        "include_treatment": true,
+        "include_traits": false,
+        "max_timing_dap": 0
+      },
+      "E55": {
+        "include_treatment": false,
+        "max_timing_dap": 55
+      },
+      "E87": {
+        "include_treatment": false,
+        "max_timing_dap": 87
+      },
+      "C55": {
+        "include_treatment": true,
+        "max_timing_dap": 55
+      },
+      "C87": {
+        "include_treatment": true,
+        "max_timing_dap": 87
+      }
+    },
+    "scopes": [
+      {
+        "name": "all"
+      }
+    ],
+    "models": {
+      "LR": {
+        "type": "linear"
+      },
+      "Ridge": {
+        "type": "ridge",
+        "params": {
+          "alpha": 1.0
+        }
+      },
+      "SVR": {
+        "type": "svr",
+        "params": {
+          "C": 10,
+          "epsilon": 0.1,
+          "gamma": "scale"
+        }
+      },
+      "RF": {
+        "type": "random_forest",
+        "scale": false,
+        "params": {
+          "n_estimators": 200,
+          "max_features": "sqrt",
+          "random_state": 42,
+          "n_jobs": 1
+        }
+      }
+    },
+    "evaluation": {
+      "seed": 2026,
+      "permutations": {
+        "n": {
+          "LR": 999,
+          "Ridge": 999,
+          "SVR": 999,
+          "RF": 199
+        },
+        "tests": [
+          {
+            "scope": "all",
+            "set": "A",
+            "model": "LR",
+            "kind": "y"
+          },
+          {
+            "scope": "all",
+            "set": "E55",
+            "model": "Ridge",
+            "kind": "y"
+          },
+          {
+            "scope": "all",
+            "set": "C55",
+            "model": "Ridge",
+            "kind": "block"
+          },
+          {
+            "scope": "all",
+            "set": "C87",
+            "model": "Ridge",
+            "kind": "block"
+          }
+        ]
+      },
+      "cv_comparison": {
+        "set": "E55",
+        "models": [
+          "Ridge",
+          "SVR",
+          "RF"
+        ],
+        "n_splits": 5,
+        "n_repeats": 10
+      }
+    },
+    "validation": {
+      "replicates": {
+        "identical_share": 0.5,
+        "arith_prog_share": 0.5,
+        "min_within_cv_pct": 0.5
+      },
+      "relations": {
+        "share": 0.8,
+        "rel_tol": 0.005
+      }
+    }
+  },
+  "data": {
+    "file": "/home/user/agritrial-ml/case_studies/arataca/arataca_plot_table.csv",
+    "sha256": "005c1ab28acfd4d6564a7a8fc1ac26d6e11d8f6cb91dc72e05ead7f4a57e1406",
+    "sheet": null,
+    "rows_read": 32,
+    "first_row": 1,
+    "last_row": null,
+    "missing_columns": []
+  },
+  "software": {
+    "agritrial_ml": "0.2.0",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "PyYAML": "6.0.3",
+    "xlrd": "2.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "seed": 2026,
+  "permutations_used": {
+    "LR": 999,
+    "Ridge": 999,
+    "SVR": 999,
+    "RF": 199
+  },
+  "skipped": [],
+  "validation_counts": {
+    "error": 0,
+    "warning": 1,
+    "info": 1
+  },
+  "runtime_seconds": 74.56,
+  "outputs_sha256": {
+    "analysis_table.csv": "d7ff15f6b2a87880f18a64243af706114ccaa3dda2b22fd02b1ded427b232bb7",
+    "anova_treatment_means.csv": "170cb47f96ce5e37ff9fe5793c35850bcfaef1dd7dbc047aa6c66380f47fbe7d",
+    "cv_comparison.csv": "b04b5fda9c92b0655be5a59eba5c6d20b5709f44d5100915262dbf15aacbf0c8",
+    "excluded_rows.csv": "194807fe78fdca769d9b85a5126f665cac69565d1275d256142838d3d8c389ea",
+    "exclusions.csv": "c40dd12e7f9b395b6bc058af5278234efd41c6c19d568faf9e712effa7d982e9",
+    "performance.csv": "abf56c2fbe6dcea3cbba3f9b4b86e86e45aff58cda76beedc699a47d48e1cf5f",
+    "permutation_tests.csv": "8182b150cd201e325ed329cf569b3e90e703ac25bc67bc962c0ebf60664fe456",
+    "predictions.csv": "a010e4f4b91ce8a0d6bf92682b303f9fc44c68305350b0de63cd19a2b5231567",
+    "replicate_profile.csv": "118a733b74872db351cdb31ff25a7d5a2a0ef1322a0d5b6985b3d9a19a01b356",
+    "selection_frequency.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "subset_curve.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "validation_report.csv": "c76627b0ca53f2699c61770c8c182830e2c04d6837a54859246ea6e66aef3c35",
+    "design_summary.json": "22eb2df941006c2b99bbdfa454b99679f4385279a87a33fea18d166d341de1cd"
+  }
+}

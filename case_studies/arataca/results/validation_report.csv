@@ -1,0 +1,3 @@
+check,severity,variable,message,value
+V04_missing,warning,Y,4 missing value(s); these plots are dropped before modelling (design.drop_missing_target) and listed in excluded_rows.csv,4.0
+V07_relation,info,PLM,PLM = 4.5e-05 x POP in 100% of rows,4.4999987142860815e-05

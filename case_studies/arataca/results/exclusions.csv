@@ -1,0 +1,25 @@
+variable,name,decision,reason
+MS55,shoot dry matter 55 DAS,not in set A,timing_dap_max=55 > cut-off 0 DAP
+N55,shoot N 55 DAS,not in set A,timing_dap_max=55 > cut-off 0 DAP
+MS87,shoot dry matter 87 DAS,not in set A,timing_dap_max=87 > cut-off 0 DAP
+MS87,shoot dry matter 87 DAS,not in set E55,timing_dap_max=87 > cut-off 55 DAP
+MS87,shoot dry matter 87 DAS,not in set C55,timing_dap_max=87 > cut-off 55 DAP
+N87,shoot N 87 DAS,not in set A,timing_dap_max=87 > cut-off 0 DAP
+N87,shoot N 87 DAS,not in set E55,timing_dap_max=87 > cut-off 55 DAP
+N87,shoot N 87 DAS,not in set C55,timing_dap_max=87 > cut-off 55 DAP
+MS118,shoot dry matter 118 DAS,excluded from all predictor sets,measured after the latest prediction cut-off (87 DAS)
+N118,shoot N 118 DAS,excluded from all predictor sets,measured after the latest prediction cut-off (87 DAS)
+NNI55,N nutrition index 55 DAS,excluded from all predictor sets,derived: N / Ncrit(MS); duplicates MS55 and N55
+NNI87,N nutrition index 87 DAS,excluded from all predictor sets,derived: N / Ncrit(MS); duplicates MS87 and N87
+NNI118,N nutrition index 118 DAS,excluded from all predictor sets,"derived, and measured after the cut-off"
+AP,plant height,excluded from all predictor sets,recorded at harvest
+AIE,ear insertion height,excluded from all predictor sets,recorded at harvest
+PLM,plants per metre,excluded from all predictor sets,recorded at harvest
+POP,plant population,excluded from all predictor sets,recorded at harvest; derived from PLM
+DC,stem diameter,excluded from all predictor sets,recorded at harvest
+PMG,thousand-kernel weight,excluded from all predictor sets,yield component (part of the target)
+NGF,kernels per row,excluded from all predictor sets,yield component
+NFE,kernel rows per ear,excluded from all predictor sets,yield component
+NGE,kernels per ear,excluded from all predictor sets,yield component; = NGF x NFE
+DE,ear diameter,excluded from all predictor sets,recorded at harvest
+CE,ear length,excluded from all predictor sets,recorded at harvest
