@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "agritrial-ml: reproducible, leakage-aware machine-learning analysis of designed field trials"
-version: 0.1.0
-date-released: 2026-11-09
+version: 0.2.0
+date-released: 2026-12-19
 license: MIT
 repository-code: "https://github.com/Mustafaallami1981/agritrial-ml"
 authors:

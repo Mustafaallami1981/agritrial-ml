@@ -11,6 +11,6 @@
   ],
   "license": "MIT",
   "keywords": ["reproducible research software", "data leakage", "grouped cross-validation", "field trials", "machine learning"],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
  
