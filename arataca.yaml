@@ -1,0 +1,64 @@
+# DRAFT configuration for the second case study (Arataca maize N-timing trial, 2018/19).
+# Source: Machado et al. (2026), Zenodo, https://doi.org/10.5281/zenodo.25339448 (CC BY 4.0).
+# arataca_plot_table.csv was built from the archive by joining, on PreN x TopN x Bloco:
+#   base_produtividade_arataca_32_planejadas_28_analisadas.csv (yield),
+#   base_mestra_MS_N_Ncrit_NNI_96_observacoes_55_87_118DAS.xlsx (MS_Mg_ha, N_g_kg, NNI; pivoted by DAS),
+#   base_componentes_rendimento_arataca_32_parcelas.csv (harvest components).
+data:
+  file: arataca_plot_table.csv
+  header_row: 0
+  first_row: 1
+  tokens: {}
+design:
+  block: Bloco
+  factors: {PreN: PreN, TopN: TopN}      # 2 anticipated-N rates x 4 topdressing rates
+  unit: treatment_mean                    # 8 treatment means; plot rows used in cv_comparison
+  drop_missing_target: true               # 4 plots have no yield record (not imputed by the data authors)
+variables:
+  - {code: Y,     column: yield_kg_ha,     name: grain yield, unit: kg/ha, role: target, min: 0}
+  - {code: MS55,  column: MS_Mg_ha_55DAS,  name: shoot dry matter 55 DAS, unit: Mg/ha, role: predictor, timing_dap_max: 55}
+  - {code: N55,   column: N_g_kg_55DAS,    name: shoot N 55 DAS, unit: g/kg, role: predictor, timing_dap_max: 55}
+  - {code: MS87,  column: MS_Mg_ha_87DAS,  name: shoot dry matter 87 DAS, unit: Mg/ha, role: predictor, timing_dap_max: 87}
+  - {code: N87,   column: N_g_kg_87DAS,    name: shoot N 87 DAS, unit: g/kg, role: predictor, timing_dap_max: 87}
+  - {code: MS118, column: MS_Mg_ha_118DAS, name: shoot dry matter 118 DAS, unit: Mg/ha, role: excluded, timing_dap_max: 118, reason: "measured after the latest prediction cut-off (87 DAS)"}
+  - {code: N118,  column: N_g_kg_118DAS,   name: shoot N 118 DAS, unit: g/kg, role: excluded, timing_dap_max: 118, reason: "measured after the latest prediction cut-off (87 DAS)"}
+  - {code: NNI55, column: NNI_55DAS,  name: N nutrition index 55 DAS,  role: excluded, reason: "derived: N / Ncrit(MS); duplicates MS55 and N55"}
+  - {code: NNI87, column: NNI_87DAS,  name: N nutrition index 87 DAS,  role: excluded, reason: "derived: N / Ncrit(MS); duplicates MS87 and N87"}
+  - {code: NNI118, column: NNI_118DAS, name: N nutrition index 118 DAS, role: excluded, reason: "derived, and measured after the cut-off"}
+  - {code: AP,  column: AP,  name: plant height, role: excluded, reason: "recorded at harvest"}
+  - {code: AIE, column: AIE, name: ear insertion height, role: excluded, reason: "recorded at harvest"}
+  - {code: PLM, column: PLM, name: plants per metre, role: excluded, reason: "recorded at harvest"}
+  - {code: POP, column: POP, name: plant population, role: excluded, reason: "recorded at harvest; derived from PLM"}
+  - {code: DC,  column: DC,  name: stem diameter, role: excluded, reason: "recorded at harvest"}
+  - {code: PMG, column: PMG, name: thousand-kernel weight, role: excluded, reason: "yield component (part of the target)"}
+  - {code: NGF, column: NGF, name: kernels per row, role: excluded, reason: "yield component"}
+  - {code: NFE, column: NFE, name: kernel rows per ear, role: excluded, reason: "yield component"}
+  - {code: NGE, column: NGE, name: kernels per ear, role: excluded, reason: "yield component; = NGF x NFE"}
+  - {code: DE,  column: DE,  name: ear diameter, role: excluded, reason: "recorded at harvest"}
+  - {code: CE,  column: CE,  name: ear length, role: excluded, reason: "recorded at harvest"}
+predictor_sets:
+  A:   {include_treatment: true,  include_traits: false, max_timing_dap: 0}
+  E55: {include_treatment: false, max_timing_dap: 55}
+  E87: {include_treatment: false, max_timing_dap: 87}
+  C55: {include_treatment: true,  max_timing_dap: 55}
+  C87: {include_treatment: true,  max_timing_dap: 87}
+scopes:
+  - {name: all}
+models:                                   # same settings as the spring-2024 case study
+  LR:    {type: linear}
+  Ridge: {type: ridge, params: {alpha: 1.0}}
+  SVR:   {type: svr, params: {C: 10, epsilon: 0.1, gamma: scale}}
+  RF:    {type: random_forest, scale: false, params: {n_estimators: 200, max_features: sqrt, random_state: 42, n_jobs: 1}}
+evaluation:
+  seed: 2026
+  permutations:
+    n: {LR: 999, Ridge: 999, SVR: 999, RF: 199}
+    tests:
+      - {scope: all, set: A,   model: LR,    kind: y}
+      - {scope: all, set: E55, model: Ridge, kind: y}
+      - {scope: all, set: C55, model: Ridge, kind: block}
+      - {scope: all, set: C87, model: Ridge, kind: block}
+  cv_comparison: {set: E55, models: [Ridge, SVR, RF], n_splits: 5, n_repeats: 10}
+validation:
+  replicates: {identical_share: 0.5, arith_prog_share: 0.5, min_within_cv_pct: 0.5}
+  relations: {share: 0.8, rel_tol: 0.005}
